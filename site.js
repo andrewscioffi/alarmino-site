@@ -32,6 +32,11 @@ async function ligar() {
     if (LINK_MENSAL) a.href = LINK_MENSAL;
     else { a.setAttribute('aria-disabled', 'true'); a.textContent = 'Abre em breve'; }
   });
+  // 11/12: onde a pessoa sai: rolou além da 1ª tela? ficou 15 segundos? (aba escondida não conta o tempo)
+  const passou = () => { if (window.scrollY > window.innerHeight * 0.6) { contar('passou_topo'); window.removeEventListener('scroll', passou); } };
+  window.addEventListener('scroll', passou, { passive: true });
+  let segundos = 0;
+  const relogio = setInterval(() => { if (document.visibilityState === 'visible' && ++segundos >= 15) { contar('ficou_15s'); clearInterval(relogio); } }, 1000);
   const ofertaSec = document.querySelector('#oferta');
   if (ofertaSec && 'IntersectionObserver' in window) {
     const io3 = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { contar('viu_oferta'); io3.disconnect(); } }, { threshold: 0.35 });
