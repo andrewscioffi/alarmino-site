@@ -2,7 +2,7 @@
 // Sem cookie. O pixel da Meta (12/12, comum/pixel.js) é só do Alarmino, sai só com o "Pode medir" e fica desligado sem o PIXEL_ID.
 import { LINK_PAGAMENTO, LINK_MENSAL, MENSAL, FUNCAO, OFERTA, EMPRESA } from './valores.js';
 import { ligarTeste } from './comum/teste.js';
-import { contar } from './comum/funil.js?v=4';
+import { contar } from './comum/funil.js?v=5';
 import { ligarPixel } from './comum/pixel.js';
 
 export function preencher(doc = document) {

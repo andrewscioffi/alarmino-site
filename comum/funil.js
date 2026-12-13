@@ -17,6 +17,18 @@ export function origemDe(busca, anterior) {
 
 const guarda = { ler: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } }, por: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* sem guarda */ } } };
 
+/** A campanha do link do anúncio (?utm_campaign=), em minúsculas; fora do formato, vazia (13/12). */
+export function campanhaDe(busca) {
+  const c = (new URLSearchParams(busca || '').get('utm_campaign') || '').toLowerCase();
+  return /^[a-z0-9-]{1,40}$/.test(c) ? c : '';
+}
+
+export function campanha() {
+  let c = guarda.ler('alarmino:campanha');
+  if (c === null) { c = campanhaDe(location.search); guarda.por('alarmino:campanha', c); }
+  return c;
+}
+
 export function origem() {
   let o = guarda.ler('alarmino:origem');
   if (!o) { o = origemDe(location.search, document.referrer); guarda.por('alarmino:origem', o); }
@@ -32,6 +44,6 @@ export function contar(evento) {
   if (['localhost', '127.0.0.1'].includes(location.hostname)) return; // o teste no computador não conta
   try {
     // text/plain: o navegador não precisa perguntar antes à função (fica mais leve), e keepalive manda mesmo saindo da página
-    fetch(FUNCAO, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ acao: 'evento', evento, origem: origem() }) }).catch(() => {});
+    fetch(FUNCAO, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ acao: 'evento', evento, origem: origem(), campanha: campanha() }) }).catch(() => {});
   } catch { /* sem contagem */ }
 }
