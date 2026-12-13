@@ -1,9 +1,10 @@
 // O SITE DO ALARMINO (24/11/2026): preenche os valores (valores.js), liga os botões de compra e mostra as vagas que restam.
 // Sem cookie. O pixel da Meta (12/12, comum/pixel.js) é só do Alarmino, sai só com o "Pode medir" e fica desligado sem o PIXEL_ID.
-import { LINK_PAGAMENTO, LINK_MENSAL, MENSAL, FUNCAO, OFERTA, EMPRESA } from './valores.js';
+import { LINK_PAGAMENTO, LINK_MENSAL, MENSAL, FUNCAO, OFERTA, EMPRESA, DEPOIMENTOS } from './valores.js';
 import { ligarTeste } from './comum/teste.js';
 import { contar } from './comum/funil.js?v=5';
 import { ligarPixel } from './comum/pixel.js';
+import { ligarDepoimentos } from './comum/depoimentos.js';
 
 export function preencher(doc = document) {
   const por = (seletor, texto) => doc.querySelectorAll(seletor).forEach((el) => { el.textContent = texto; });
@@ -29,6 +30,7 @@ async function ligar() {
   const naConfirmacao = /pagamento-confirmado/.test(location.pathname);
   try { ligarPixel(document, window, { visita: !naConfirmacao, base: naConfirmacao ? '../' : '', valores: { assinar: 19.9, pagar: 97 } }); } catch { /* o pixel nunca derruba a página */ }
   contar('visita');
+  try { ligarDepoimentos(document, DEPOIMENTOS); } catch { /* sem depoimento, a seção fica escondida */ }
   // 26/11: os passos do funil (só contagem): clicou em qualquer botão de compra, viu a oferta, usou o teste
   document.querySelectorAll('a[data-pagar], a[data-assinar]').forEach((b) => b.addEventListener('click', () => contar('clicou_comprar')));
   // 11/12: a assinatura mensal (o botão principal da página)

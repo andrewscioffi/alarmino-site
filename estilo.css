@@ -301,3 +301,12 @@ details p { padding: 0 0 20px; color: var(--cinza); }
 .aviso-pixel p { margin: 0 0 10px; color: #cfe6ea; }
 .aviso-pixel a { color: var(--ouro); }
 .aviso-pixel-botoes { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* 13/12: os depoimentos (só aparecem com depoimento real) */
+.depoimentos { padding: 64px 0; }
+.depo-lista { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 24px; }
+.depo { margin: 0; padding: 22px 22px 18px; border-radius: 22px; background: #fff; box-shadow: 0 10px 30px rgba(15, 47, 54, 0.08); }
+.depo blockquote { margin: 0 0 14px; font-size: 18px; line-height: 1.45; color: var(--tinta); }
+.depo figcaption b { display: block; color: var(--tinta); }
+.depo figcaption span { font-size: 14px; color: var(--cinza); }
+.plano .miudo b { font-weight: 700; }

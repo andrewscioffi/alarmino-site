@@ -17,15 +17,15 @@
 <meta name="theme-color" content="#0f2f36">
 <link rel="icon" href="img/icone.png">
 <link rel="apple-touch-icon" href="img/icone.png">
-<link rel="stylesheet" href="estilo.css?v=9">
-<script type="module" src="site.js?v=9"></script>
+<link rel="stylesheet" href="estilo.css?v=10">
+<script type="module" src="site.js?v=10"></script>
 <link rel="preload" as="image" href="img/sentado-atento.png">
 </head>
 <body>
 <div class="topo">
   <header class="envolve">
     <a class="marca" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="8.5" r="4" fill="none" stroke="#f4b94a" stroke-width="3"/><circle cx="24" cy="28" r="16" fill="#f4b94a"/><path d="M9.6 24.4c4.5 2.6 9.3 3.9 14.4 3.9s9.9-1.3 14.4-3.9" fill="none" stroke="#b97a1c" stroke-width="2.4" stroke-linecap="round"/><path d="M17.5 36.4h13" stroke="#6f460f" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="36.4" r="2.7" fill="#6f460f"/></svg><span>Alarmino</span></a>
-    <a class="botao pequeno" data-comprar data-assinar href="#oferta">Começar grátis</a>
+    <a class="botao pequeno" href="#oferta">Ver os planos</a>
   </header>
 </div>
 
@@ -42,8 +42,8 @@
       </div>
       <p class="sub">O lembrete chega no WhatsApp, diz qual é o remédio e espera a resposta. Para você ou para quem você cuida.</p>
       <div class="acao">
-        <a class="botao" data-comprar data-assinar href="#oferta"><span>Começar o 1º mês grátis</span></a>
-        <a class="botao vidro" href="#teste">Testar agora, de graça</a>
+        <a class="botao" href="#teste"><span>Testar agora, de graça</span></a>
+        <a class="botao vidro" href="#oferta">Ver os planos</a>
       </div>
       <p class="debaixo">Sem baixar aplicativo. Depois, <span data-mensal>R$ 19,90</span> por mês. Cancele quando quiser, sem multa.</p>
     </div>
@@ -96,6 +96,14 @@
   </div>
 </section>
 
+<section class="depoimentos" data-depoimentos hidden>
+  <div class="envolve">
+    <p class="chapeu">Quem já usa</p>
+    <h2>O que dizem do Alarmino.</h2>
+    <div class="depo-lista" data-depo-lista></div>
+  </div>
+</section>
+
 <section class="oferta" id="oferta">
   <div class="envolve">
     <p class="chapeu">Planos</p>
@@ -114,7 +122,7 @@
           <li>Cancele quando quiser, sem multa</li>
         </ul>
         <a class="botao escuro" data-comprar data-assinar href="#oferta">Começar o 1º mês grátis</a>
-        <p class="miudo">Sem cartão para começar. Depois, no cartão de crédito. Na fatura aparece “Pineapple”.</p>
+        <p class="miudo">Sem cartão para começar: só o e-mail, na página segura da Stripe. Depois do mês grátis, no cartão de crédito. Na fatura aparece “Pineapple”.</p>
       </div>
       <div class="plano">
         <span class="etiqueta" data-nome-plano>Plano Fundador</span>
@@ -129,7 +137,7 @@
         <a class="botao liso" data-comprar data-pagar href="#oferta">Quero ser fundador</a>
         <div class="barra-vagas" data-barra-vagas hidden><i></i></div>
         <p class="vagas" data-vagas aria-live="polite"></p>
-        <p class="miudo">Cartão ou Pix. Na fatura aparece “Pineapple”.</p>
+        <p class="miudo">Cartão ou Pix, na página segura da Stripe. Na fatura aparece “Pineapple”.</p>
       </div>
     </div>
   </div>
@@ -275,7 +283,7 @@
 
 <div class="barra-compra" data-barra>
   <b>1º mês grátis<small>depois, <span data-mensal>R$ 19,90</span> por mês</small></b>
-  <a class="botao pequeno" data-comprar data-assinar href="#oferta">Começar grátis</a>
+  <a class="botao pequeno" href="#oferta">Ver os planos</a>
 </div>
 </body>
 </html>

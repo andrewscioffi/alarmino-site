@@ -32,3 +32,7 @@ export const EMPRESA = { cnpj: '55.585.363/0001-28', cidade: 'Maringá (PR)', em
 // 12/12/2026: o pixel da Meta só do Alarmino (o conjunto de dados que o Andrews cria no Gerenciador de Eventos, no portfólio pineapplepro_).
 // O id é público (aparece no site). Vazio = desligado: nada sai e o aviso nem aparece.
 export const PIXEL_ID = '1174972518228934';
+
+// 13/12: os depoimentos da página. Só entra depoimento de pessoa de verdade, que usou o Alarmino e autorizou (real: true, autorizou: true).
+// Lista vazia = a seção fica escondida. Ex.: { frase: '...', nome: 'Ana', quem: 'cuida do pai, 78 anos', real: true, autorizou: true }
+export const DEPOIMENTOS = [];
