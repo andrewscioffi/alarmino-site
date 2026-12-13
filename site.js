@@ -1,8 +1,9 @@
 // O SITE DO ALARMINO (24/11/2026): preenche os valores (valores.js), liga os botões de compra e mostra as vagas que restam.
-// Sem pixel e sem cookie: o conjunto de dados da Meta do Alarmino ainda não existe (e nunca será o "pinecost").
+// Sem cookie. O pixel da Meta (12/12, comum/pixel.js) é só do Alarmino, sai só com o "Pode medir" e fica desligado sem o PIXEL_ID.
 import { LINK_PAGAMENTO, LINK_MENSAL, MENSAL, FUNCAO, OFERTA, EMPRESA } from './valores.js';
 import { ligarTeste } from './comum/teste.js';
 import { contar } from './comum/funil.js?v=4';
+import { ligarPixel } from './comum/pixel.js';
 
 export function preencher(doc = document) {
   const por = (seletor, texto) => doc.querySelectorAll(seletor).forEach((el) => { el.textContent = texto; });
@@ -24,6 +25,9 @@ export function fraseDasVagas(r) {
 
 async function ligar() {
   preencher();
+  // 12/12: o pixel; na página de pagamento, só o sinal da assinatura (confirmado.js), nunca a página
+  const naConfirmacao = /pagamento-confirmado/.test(location.pathname);
+  try { ligarPixel(document, window, { visita: !naConfirmacao, base: naConfirmacao ? '../' : '', valores: { assinar: 19.9, pagar: 97 } }); } catch { /* o pixel nunca derruba a página */ }
   contar('visita');
   // 26/11: os passos do funil (só contagem): clicou em qualquer botão de compra, viu a oferta, usou o teste
   document.querySelectorAll('a[data-pagar], a[data-assinar]').forEach((b) => b.addEventListener('click', () => contar('clicou_comprar')));

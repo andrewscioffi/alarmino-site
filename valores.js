@@ -28,3 +28,7 @@ export const OFERTA = {
 // Quem vende (o Decreto 7.962/2013 pede o nome e o CNPJ no site) e por onde a pessoa fala com gente.
 // O Andrews, 24/11: "não tenho CNPJ ainda do projeto, pode usar o da Pineapple".
 export const EMPRESA = { cnpj: '55.585.363/0001-28', cidade: 'Maringá (PR)', email: 'pineappleprocomercial@gmail.com' };
+
+// 12/12/2026: o pixel da Meta só do Alarmino (o conjunto de dados que o Andrews cria no Gerenciador de Eventos, no portfólio pineapplepro_).
+// O id é público (aparece no site). Vazio = desligado: nada sai e o aviso nem aparece.
+export const PIXEL_ID = '1174972518228934';

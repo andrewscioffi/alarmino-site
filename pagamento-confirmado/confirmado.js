@@ -5,9 +5,10 @@
 // O cadastro (com o nome do remédio, que é dado de saúde) NÃO fica guardado no navegador: só no Supabase.
 // Para ver a tela sem pagamento, só no computador de quem constrói: http://localhost.../pagamento-confirmado/?demo=1
 import { FUNCAO } from '../valores.js';
-import { preencher } from '../site.js?v=5';
+import { preencher } from '../site.js?v=8';
 import { conferirCadastro, MAX_HORARIOS, MAX_FAMILIA } from '../comum/cadastro.js';
 import { contar as contarNoFunil } from '../comum/funil.js?v=4';
+import { medirCompra } from '../comum/pixel.js';
 
 const RX_TOKEN = /^[0-9a-f]{64}$/;
 const RX_SESSAO = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
@@ -142,7 +143,15 @@ async function ligar() {
   if (!demo && RX_SESSAO.test(cs)) contarNoFunil('chegou_pagamento');
   if (!demo && RX_SESSAO.test(cs)) {
     const r = await pedir({ acao: 'ativar', cs });
-    if (r.ok && r.token) token = r.token;
+    if (r.ok && r.token) {
+      token = r.token;
+      // 12/12: a assinatura vai para o pixel (só o plano e o valor; 1 vez só; só com o "Pode medir"). A chave é um resumo do pagamento, nunca o código da Stripe
+      try {
+        const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(cs));
+        const chave = [...new Uint8Array(b)].slice(0, 8).map((x) => x.toString(16).padStart(2, '0')).join('');
+        medirCompra(chave, r.plano, r.centavos);
+      } catch { /* o pixel nunca atrapalha o cadastro */ }
+    }
     else if (r.ok && r.ja_usada && !token) return problema('Esse pagamento já abriu o cadastro', 'Ele foi aberto em outro aparelho. Use o link de acesso que você guardou, ou escreva para a gente que eu confiro aqui.');
     else if (!r.ok && r.porque === 'devolvido') return problema('Esse pagamento foi devolvido', 'Por isso o cadastro não abre. Se foi engano, escreva para a gente.');
     else if (!r.ok && r.porque === 'rede') return problema('Sem conexão agora', 'O seu pagamento está seguro. Atualize esta página daqui a pouco.');
