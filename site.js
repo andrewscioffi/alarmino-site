@@ -33,6 +33,8 @@ async function ligar() {
   try { ligarDepoimentos(document, DEPOIMENTOS); } catch { /* sem depoimento, a seção fica escondida */ }
   // 26/11: os passos do funil (só contagem): clicou em qualquer botão de compra, viu a oferta, usou o teste
   document.querySelectorAll('a[data-pagar], a[data-assinar]').forEach((b) => b.addEventListener('click', () => contar('clicou_comprar')));
+  // 14/12 (o Andrews: "pode preparar"): o botão do topo novo leva até a oferta; conta à parte (migracao-018)
+  document.querySelectorAll('a[data-comprar-topo]').forEach((b) => b.addEventListener('click', () => contar('clicou_topo')));
   // 11/12: a assinatura mensal (o botão principal da página)
   document.querySelectorAll('a[data-assinar]').forEach((a) => {
     if (LINK_MENSAL) a.href = LINK_MENSAL;
