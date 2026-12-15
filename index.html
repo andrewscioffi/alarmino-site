@@ -17,8 +17,8 @@
 <meta name="theme-color" content="#0f2f36">
 <link rel="icon" href="img/icone.png">
 <link rel="apple-touch-icon" href="img/icone.png">
-<link rel="stylesheet" href="estilo.css?v=13">
-<script type="module" src="site.js?v=11"></script>
+<link rel="stylesheet" href="estilo.css?v=12">
+<script type="module" src="site.js?v=10"></script>
 <link rel="preload" as="image" href="img/sentado-atento.png">
 </head>
 <body>
@@ -92,30 +92,41 @@
   </div>
 </section>
 
-<section class="oferta v3" id="oferta">
+<section class="oferta" id="oferta">
   <div class="envolve">
-    <p class="chapeu">Comece hoje</p>
-    <h2>30 dias grátis.<br><em>Sem cartão.</em></h2>
-    <p class="sub">Não gostou? É só não continuar. Você não paga nada.</p>
-    <div class="plano destaque v3-plano">
-      <span class="etiqueta">Mensal · o mais escolhido</span>
-      <p class="preco"><b>R$ 0</b><span>hoje</span></p>
-      <p class="conta">Depois de <span data-gratis>30</span> dias, <span data-mensal>R$ 19,90</span> por mês. Cancele quando quiser, sem multa.</p>
-      <ol class="v3-passos">
-        <li><b>1 minuto:</b> você põe o seu e-mail na página segura da Stripe</li>
-        <li><b>O cadastro:</b> o horário, o nome do remédio e quem recebe o aviso</li>
-        <li><b>Na hora do remédio:</b> chega no WhatsApp. Sem o “Tomei”, a família é avisada</li>
-      </ol>
-      <a class="botao" data-comprar data-assinar href="#oferta">Testar 30 dias grátis</a>
-      <p class="v3-selos"><span>✓ Sem cartão</span><span>✓ Sem aplicativo</span><span>✓ Sem multa</span></p>
-      <p class="miudo">Até <span data-horarios>3</span> horários por dia e aviso para até <span data-familia>2</span> pessoas da família. Se você continuar depois do mês grátis, a cobrança é no cartão. Na fatura aparece “Pineapple”.</p>
-    </div>
-    <div class="v3-fundador">
-      <p><b>Prefere pagar 1 vez só?</b> <span data-nome-plano>Plano Fundador</span>: <b data-preco>R$ 97</b> pelo 1º ano (dá <span data-por-mes>R$ 8,08</span> por mês), com <span data-garantia>7</span> dias de garantia. Nada renova sozinho.</p>
-      <a class="botao liso" data-comprar data-pagar href="#oferta">Quero ser fundador</a>
-      <div class="barra-vagas" data-barra-vagas hidden><i></i></div>
-      <p class="vagas" data-vagas aria-live="polite"></p>
-      <p class="miudo">Cartão ou Pix, na página segura da Stripe.</p>
+    <p class="chapeu">Planos</p>
+    <h2>Comece hoje. O 1º mês é por nossa conta.</h2>
+    <p class="sub">Comece sem cartão e use <span data-gratis>30</span> dias de graça. Gostou? Põe o cartão no fim do mês. Não quis? Não paga nada.</p>
+    <div class="planos">
+      <div class="plano destaque">
+        <span class="etiqueta">Mensal · o mais escolhido</span>
+        <p class="preco"><b data-mensal>R$ 19,90</b><span>por mês</span></p>
+        <p class="conta">O 1º mês é grátis. A 1ª cobrança só vem depois de <span data-gratis>30</span> dias.</p>
+        <ul>
+          <li>Lembretes para 1 pessoa, em até <span data-horarios>3</span> horários por dia</li>
+          <li>Precisa de mais? Cada horário extra sai por <span data-horario-extra>R$ 9,90</span> por mês</li>
+          <li>O lembrete diz qual é o remédio</li>
+          <li>Aviso para até <span data-familia>2</span> pessoas da família</li>
+          <li>Cancele quando quiser, sem multa</li>
+        </ul>
+        <a class="botao escuro" data-comprar data-assinar href="#oferta">Começar o 1º mês grátis</a>
+        <p class="miudo">Sem cartão para começar: só o e-mail, na página segura da Stripe. Depois do mês grátis, no cartão de crédito. Na fatura aparece “Pineapple”.</p>
+      </div>
+      <div class="plano">
+        <span class="etiqueta" data-nome-plano>Plano Fundador</span>
+        <p class="preco"><b data-preco>R$ 97</b><span>pelo 1º ano</span></p>
+        <p class="conta">Dá <span data-por-mes>R$ 8,08</span> por mês. Pagamento único, só para as primeiras <span data-vagas-total>100</span> pessoas.</p>
+        <ul>
+          <li>Tudo o que o mensal tem, por 12 meses</li>
+          <li>Os 12 meses contam do 1º lembrete, não de hoje</li>
+          <li><span data-garantia>7</span> dias de garantia, contados do 1º lembrete</li>
+          <li>Nada renova sozinho</li>
+        </ul>
+        <a class="botao liso" data-comprar data-pagar href="#oferta">Quero ser fundador</a>
+        <div class="barra-vagas" data-barra-vagas hidden><i></i></div>
+        <p class="vagas" data-vagas aria-live="polite"></p>
+        <p class="miudo">Cartão ou Pix, na página segura da Stripe. Na fatura aparece “Pineapple”.</p>
+      </div>
     </div>
   </div>
 </section>
