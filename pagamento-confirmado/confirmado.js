@@ -72,9 +72,12 @@ function linha(lista, classe, campos, podeTirar) {
 }
 const listaH = () => $('[data-horarios-lista]');
 const listaF = () => $('[data-familia-lista]');
+// 16/12: no iPhone a caixa da hora vazia some; cada linha já nasce com uma hora sugerida
+const HORAS_SUGERIDAS = ['08:00', '12:00', '20:00', '14:00', '18:00', '22:00'];
 function maisHorario(h = {}) {
+  const sugerida = HORAS_SUGERIDAS[listaH().children.length] ?? '08:00';
   linha(listaH(), 'horario', [
-    campo({ type: 'time', 'aria-label': 'Hora do lembrete', 'data-hora': '', value: h.hora ?? '' }),
+    campo({ type: 'time', 'aria-label': 'Hora do lembrete', 'data-hora': '', value: h.hora || sugerida }),
     campo({ type: 'text', maxlength: '40', placeholder: 'Vitamina D', 'aria-label': 'Nome do remédio', 'data-remedio': '', value: h.remedio ?? '' }),
   ], () => listaH().children.length > 1);
 }
