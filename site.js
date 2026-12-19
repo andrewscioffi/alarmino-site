@@ -30,6 +30,13 @@ async function ligar() {
   const naConfirmacao = /pagamento-confirmado/.test(location.pathname);
   try { ligarPixel(document, window, { visita: !naConfirmacao, base: naConfirmacao ? '../' : '', valores: { assinar: 19.9, pagar: 97 } }); } catch { /* o pixel nunca derruba a página */ }
   contar('visita');
+  // 18/12: quem já pagou neste navegador vê o caminho de volta ao cadastro (sem pagar de novo). Importado à parte:
+  // se comum/acesso.js faltar no ar, só o aviso some; o resto da página (e o link de pagamento) segue
+  import('./comum/acesso.js').then(({ avisarQuemJaAssinou }) => {
+    avisarQuemJaAssinou(document, window);
+    // quem volta pelo "voltar" (depois de pagar) recebe a página guardada de antes: confere de novo
+    window.addEventListener('pageshow', (e) => { if (e.persisted) avisarQuemJaAssinou(document, window); });
+  }).catch(() => { /* o aviso nunca derruba a página */ });
   try { ligarDepoimentos(document, DEPOIMENTOS); } catch { /* sem depoimento, a seção fica escondida */ }
   // 26/11: os passos do funil (só contagem): clicou em qualquer botão de compra, viu a oferta, usou o teste
   document.querySelectorAll('a[data-pagar], a[data-assinar]').forEach((b) => b.addEventListener('click', () => contar('clicou_comprar')));
